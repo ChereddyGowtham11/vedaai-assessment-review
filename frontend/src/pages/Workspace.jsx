@@ -196,17 +196,48 @@ function QuestionRow({ q, selected, expanded, onSelect, onToggle, onApprove, onM
   );
 }
 
-function UnmatchedCard({ item, questions, onAssign }) {
+function UnmatchedCard({ item, questions, onAssign, onDismissConflict }) {
   const [target, setTarget] = useState("");
+  const conflictQ = item.conflictWith ? questions.find((q) => q.id === item.conflictWith) : null;
   return (
     <div className="rounded-2xl bg-white border-2 border-dashed border-[#e8c9a8] px-4 py-4" data-testid={`unmatched-${item.answerId}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#c77414]">
-          <TriangleAlert className="w-4 h-4" /> Unmatched Answer
+          <TriangleAlert className="w-4 h-4" />
+          {conflictQ ? "Possible Duplicate" : "Unmatched Answer"}
           <span className="text-[#a5a199] font-semibold">· Page {item.region.page}</span>
         </div>
         <ConfidencePill confidence={item.confidence} />
       </div>
+      {conflictQ && (
+        <div className="mt-2.5 rounded-xl bg-[#fdf1df] px-3.5 py-2.5 text-[12.5px] text-[#8a5a10]" data-testid={`conflict-${item.answerId}`}>
+          <span className="font-bold">
+            Detected: Q{conflictQ.number}
+            {conflictQ.subPart ? `(${conflictQ.subPart})` : ""}
+          </span>{" "}
+          — already mapped on page {conflictQ.answer?.regions?.[0]?.page ?? "?"}. Decide whether this is a
+          duplicate attempt or a separate answer.
+          <div className="mt-2 flex items-center gap-2">
+            <button
+              type="button"
+              data-testid={`map-conflict-${item.answerId}`}
+              onClick={() => onAssign(item.answerId, conflictQ.id)}
+              className="h-8 px-3 rounded-full bg-[#1c1c1c] text-white text-[12px] font-bold hover:bg-black"
+            >
+              Map to Q{conflictQ.number}
+              {conflictQ.subPart ? `(${conflictQ.subPart})` : ""}
+            </button>
+            <button
+              type="button"
+              data-testid={`keep-unmatched-${item.answerId}`}
+              onClick={() => onDismissConflict(item.answerId)}
+              className="h-8 px-3 rounded-full bg-white border border-[#e3cba4] text-[12px] font-bold text-[#8a5a10] hover:border-[#c77414]"
+            >
+              Keep as unmatched
+            </button>
+          </div>
+        </div>
+      )}
       <p className="mt-2 text-[13px] leading-relaxed text-[#55524b]">{item.transcription}</p>
       <p className="mt-1 text-[11.5px] text-[#a5a199]">{item.reason}</p>
       <div className="mt-3 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
@@ -242,8 +273,15 @@ function UnmatchedCard({ item, questions, onAssign }) {
 
 export default function Workspace() {
   const nav = useNavigate();
-  const { assessment, selectedQuestionId, setSelectedQuestionId, approveMapping, markUnanswered, assignUnmatched } =
-    useAssessment();
+  const {
+    assessment,
+    selectedQuestionId,
+    setSelectedQuestionId,
+    approveMapping,
+    markUnanswered,
+    assignUnmatched,
+    dismissConflict,
+  } = useAssessment();
   const [expanded, setExpanded] = useState(() => new Set());
   const [zoom, setZoom] = useState(100);
   const [currentPage, setCurrentPage] = useState(1);
@@ -421,6 +459,10 @@ export default function Workspace() {
                       assignUnmatched(aid, qid);
                       toast.success("Answer assigned");
                       selectQuestion(qid, { scrollList: true });
+                    }}
+                    onDismissConflict={(aid) => {
+                      dismissConflict(aid);
+                      toast.success("Kept as unmatched");
                     }}
                   />
                 ))}

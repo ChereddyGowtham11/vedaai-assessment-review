@@ -85,11 +85,15 @@ def _count_pdf_pages(data: bytes) -> int:
 
 
 def _region(page: int, block: str) -> dict:
-    # Two handwritten blocks per sheet page (normalized 0-1 coords):
-    # block "a" = the upper Q-block, block "b" = the lower one.
-    if block == "a":
-        return {"page": page, "x": 0.115, "y": 0.02, "w": 0.86, "h": 0.60}
-    return {"page": page, "x": 0.025, "y": 0.635, "w": 0.955, "h": 0.31}
+    # Tight bounding boxes for the handwritten blocks on the scanned page
+    # (normalized 0-1 coords, excluding margins and question-number gutter).
+    boxes = {
+        "a": {"x": 0.155, "y": 0.04, "w": 0.805, "h": 0.585},   # upper block incl. diagram
+        "b": {"x": 0.155, "y": 0.65, "w": 0.81, "h": 0.275},    # lower text block
+        "text": {"x": 0.155, "y": 0.04, "w": 0.805, "h": 0.185},  # upper text only
+        "diagram": {"x": 0.17, "y": 0.235, "w": 0.75, "h": 0.385},  # equation + diagram only
+    }
+    return {"page": page, **boxes[block]}
 
 
 def _answer(detected, confidence, reason, transcription, *regions):
@@ -115,9 +119,9 @@ EXTRACTION_RESULT = {
         {"id": "q1", "number": "1", "subPart": None, "marks": 2, "awarded": 2,
          "text": "Which blood vessel carries blood away from the heart?",
          "feedback": "Correct — arteries (the aorta) carry blood away from the heart. Clearly stated.",
-         "answer": _answer("1", 0.97, "Explicit handwritten label '1.' with strong semantic match.",
+         "answer": _answer("1", 0.97, "Explicit handwritten label '1.' with strong semantic match. Two content regions detected: written answer and supporting diagram.",
                            "Arteries carry blood away from the heart. The aorta is the largest artery.",
-                           _region(1, "a"))},
+                           _region(1, "text"), _region(1, "diagram"))},
         {"id": "q2", "number": "2", "subPart": None, "marks": 2, "awarded": 2,
          "text": "Which of the following organelles is primarily involved in photosynthesis?",
          "feedback": "Excellent work! You correctly identified the chloroplast as the organelle responsible for photosynthesis. Keep it up!",
@@ -170,18 +174,20 @@ EXTRACTION_RESULT = {
          "answer": _answer("10?", 0.55, "Ambiguous handwritten label (could read '10' or '16'); mapped by position between 9 and 11. Flagged for review.",
                            "Xylem vessels have lignified walls which keep them rigid so water moves up in a column.",
                            _region(5, "a"))},
-        {"id": "q11b", "number": "11", "subPart": "b", "marks": 3, "awarded": 1,
-         "text": "Suggest one practical measure to help Plant B recover.",
-         "feedback": "Moving the plant to light is valid, but the explanation of how recovery happens is incomplete.",
-         "answer": _answer("11(b)", 0.86, "Out-of-order: 11(b) written before 11(a). Matched via explicit subpart label.",
-                           "Move Plant B to bright sunlight and water it regularly.",
-                           _region(5, "b"))},
+        # Printed order preserved (11(a) before 11(b)) even though the student
+        # wrote 11(b) first — the out-of-order fact lives in the mapping only.
         {"id": "q11a", "number": "11", "subPart": "a", "marks": 2, "awarded": 2,
          "text": "A diagram shows two potted plants — Plant A in bright light with broad green leaves, Plant B kept in dim light with pale, elongated leaves. Identify the condition shown by Plant B.",
          "feedback": "Correctly identified etiolation in Plant B caused by insufficient light.",
-         "answer": _answer("11(a)", 0.81, "Out-of-order: found after 11(b). Matched via explicit subpart label '11(a)'.",
+         "answer": _answer("11(a)", 0.81, "Out-of-order on the sheet: student wrote 11(b) first, 11(a) after it. Matched via explicit subpart label '11(a)'.",
                            "Plant B shows etiolation — pale, elongated growth caused by lack of light.",
                            _region(6, "a"))},
+        {"id": "q11b", "number": "11", "subPart": "b", "marks": 3, "awarded": 1,
+         "text": "Suggest one practical measure to help Plant B recover.",
+         "feedback": "Moving the plant to light is valid, but the explanation of how recovery happens is incomplete.",
+         "answer": _answer("11(b)", 0.86, "Out-of-order on the sheet: written before 11(a). Matched via explicit subpart label '11(b)'.",
+                           "Move Plant B to bright sunlight and water it regularly.",
+                           _region(5, "b"))},
         {"id": "q12", "number": "12", "subPart": None, "marks": 5, "awarded": 4,
          "text": "A resting person has tidal volume (air per breath) of 0.5 L and breathes 12 times per minute. Calculate the minute ventilation.",
          "feedback": "Minute ventilation computed correctly (0.5 × 12 = 6 L/min); include units at every step.",
@@ -197,8 +203,10 @@ EXTRACTION_RESULT = {
     ],
     "unmatched": [
         {"answerId": "u1", "confidence": 0.42,
-         "reason": "No question number detected; content resembles rough working near the end of the sheet.",
-         "transcription": "(rough work) 0.5 × 12 = 6 ... check units, L/min.",
+         "detectedNumber": "1",
+         "conflictWith": "q1",
+         "reason": "Detected label reads 'Q1', but Q1 is already mapped on page 1 — possible duplicate or re-attempt rather than a new answer.",
+         "transcription": "Photosynthesis is the process used by green plants … (repeated attempt of an earlier answer)",
          "region": _region(8, "a")},
     ],
 }

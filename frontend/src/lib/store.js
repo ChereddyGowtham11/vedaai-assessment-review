@@ -38,30 +38,56 @@ export function AssessmentProvider({ children }) {
     [patchQuestion]
   );
 
-  // Teacher assigns an unmatched answer to a question.
+  // Teacher assigns an unmatched answer to a question. If the question already
+  // has an answer (duplicate/conflict case), the region is merged in as an
+  // additional region instead of replacing the existing mapping.
   const assignUnmatched = useCallback((answerId, qid) => {
     setAssessment((a) => {
       if (!a?.extraction) return a;
       const item = (a.extraction.unmatched || []).find((u) => u.answerId === answerId);
       if (!item) return a;
-      const questions = a.extraction.questions.map((q) =>
-        q.id === qid
-          ? {
-              ...q,
-              answer: {
-                detectedNumber: "manual",
-                confidence: 0.99,
-                approved: true,
-                mappingReason: "Manually assigned by the teacher.",
-                transcription: item.transcription,
-                isMultiPage: false,
-                regions: [item.region],
-              },
-            }
-          : q
-      );
+      const questions = a.extraction.questions.map((q) => {
+        if (q.id !== qid) return q;
+        if (q.answer) {
+          const regions = [...q.answer.regions, item.region];
+          return {
+            ...q,
+            answer: {
+              ...q.answer,
+              regions,
+              isMultiPage: new Set(regions.map((r) => r.page)).size > 1,
+              mappingReason: `${q.answer.mappingReason} Duplicate region on page ${item.region.page} merged in by the teacher.`,
+            },
+          };
+        }
+        return {
+          ...q,
+          answer: {
+            detectedNumber: "manual",
+            confidence: 0.99,
+            approved: true,
+            mappingReason: "Manually assigned by the teacher.",
+            transcription: item.transcription,
+            isMultiPage: false,
+            regions: [item.region],
+          },
+        };
+      });
       const unmatched = a.extraction.unmatched.filter((u) => u.answerId !== answerId);
       return { ...a, extraction: { ...a.extraction, questions, unmatched } };
+    });
+  }, []);
+
+  // Teacher decides a flagged possible-duplicate really is just unmatched.
+  const dismissConflict = useCallback((answerId) => {
+    setAssessment((a) => {
+      if (!a?.extraction) return a;
+      const unmatched = (a.extraction.unmatched || []).map((u) =>
+        u.answerId === answerId
+          ? { ...u, conflictWith: null, reason: "Kept as unmatched by the teacher — not counted as a duplicate." }
+          : u
+      );
+      return { ...a, extraction: { ...a.extraction, unmatched } };
     });
   }, []);
 
@@ -76,9 +102,10 @@ export function AssessmentProvider({ children }) {
       approveMapping,
       markUnanswered,
       assignUnmatched,
+      dismissConflict,
       reset,
     }),
-    [files, setFile, assessment, selectedQuestionId, approveMapping, markUnanswered, assignUnmatched, reset]
+    [files, setFile, assessment, selectedQuestionId, approveMapping, markUnanswered, assignUnmatched, dismissConflict, reset]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

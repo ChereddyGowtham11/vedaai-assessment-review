@@ -13,6 +13,8 @@ from typing import List
 import uuid
 from datetime import datetime, timezone
 
+import ai
+
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -91,6 +93,7 @@ def _count_pdf_pages(data: bytes) -> int:
 # Single source of truth: generated from frontend/src/data/assessment.js
 # (EXTRACTION_FALLBACK) so backend and offline fallback never diverge.
 EXTRACTION_RESULT = json.loads((ROOT_DIR / "extraction_data.json").read_text(encoding="utf-8"))
+EXTRACTION_RESULT["engine"] = "simulated"
 
 
 # magic-byte signatures for the accepted document types
@@ -156,16 +159,40 @@ async def create_assessment(
     return doc
 
 
+def _stored_document(folder: Path, stem: str):
+    mimes = {"pdf": "application/pdf", "png": "image/png", "jpg": "image/jpeg"}
+    for ext, mime in mimes.items():
+        p = folder / f"{stem}.{ext}"
+        if p.exists():
+            return p.read_bytes(), mime
+    return None, None
+
+
 @api_router.post("/assessments/{assessment_id}/extract")
 async def extract_assessment(assessment_id: str):
     doc = await db.assessments.find_one({"id": assessment_id}, {"_id": 0})
     if not doc:
         raise HTTPException(status_code=404, detail="Assessment not found")
 
-    # Simulated AI pipeline latency (OCR + question segmentation + mapping).
-    await asyncio.sleep(2.5)
+    # Real AI pipeline (Gemini) when GEMINI_API_KEY is configured; the bundled
+    # simulated result is the fallback so the product always works.
+    extraction = None
+    folder = UPLOAD_DIR / assessment_id
+    try:
+        qp_bytes, qp_mime = _stored_document(folder, "question_paper")
+        as_bytes, as_mime = _stored_document(folder, "answer_sheet")
+        if qp_bytes and as_bytes:
+            extraction = await asyncio.to_thread(
+                ai.run_real_extraction, qp_bytes, qp_mime, as_bytes, as_mime
+            )
+    except Exception as exc:  # API/parse failure → fall back, never break
+        logger.warning("Gemini extraction failed, using simulated result: %s", exc)
 
-    extraction = EXTRACTION_RESULT
+    if extraction is None:
+        # Simulated AI pipeline latency (OCR + segmentation + mapping).
+        await asyncio.sleep(2.5)
+        extraction = EXTRACTION_RESULT
+
     await db.assessments.update_one(
         {"id": assessment_id},
         {"$set": {"status": "extracted", "extraction": extraction}},

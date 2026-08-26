@@ -3,20 +3,19 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import AppShell from "@/components/Shell";
 import { useAssessment } from "@/lib/store";
-import { uploadAssessment, runExtraction } from "@/lib/api";
+import { uploadAssessment, runExtraction, extractViaFunction, hasDedicatedBackend } from "@/lib/api";
 import { buildFallbackAssessment } from "@/data/assessment";
 
 const MIN_DISPLAY_MS = 4000;
 
 const STAGES = [
-  "Uploading documents",
-  "Reading question paper",
+  "Uploading",
+  "Analyzing question paper",
   "Extracting questions",
-  "Reading handwritten answers",
-  "Detecting answer regions",
-  "Mapping answers to questions",
-  "Checking unanswered questions",
-  "Preparing assessment",
+  "Analyzing handwriting",
+  "Matching answers",
+  "Evaluating responses",
+  "Generating review",
 ];
 
 // Statuses that mean "the server rejected these documents" (vs. no backend).
@@ -65,8 +64,14 @@ export default function Processing() {
     (async () => {
       let result;
       try {
-        const created = await uploadAssessment(files.question.file, files.answer.file);
-        result = await runExtraction(created.id);
+        if (hasDedicatedBackend) {
+          const created = await uploadAssessment(files.question.file, files.answer.file);
+          result = await runExtraction(created.id);
+        } else {
+          // Deployed build: serverless Gemini extraction on the same origin.
+          const extraction = await extractViaFunction(files);
+          result = { ...buildFallbackAssessment(files), extraction };
+        }
       } catch (err) {
         const status = err?.response?.status;
         if (DOC_REJECTED.has(status)) {
@@ -75,8 +80,8 @@ export default function Processing() {
           nav("/", { replace: true });
           return;
         }
-        // Backend unreachable (or not deployed) — fall back to the bundled
-        // extraction result so the product stays fully demoable.
+        // AI/backend unavailable — fall back to the bundled extraction result
+        // so the product stays fully demoable.
         result = buildFallbackAssessment(files);
       }
       const elapsed = Date.now() - startedAt;

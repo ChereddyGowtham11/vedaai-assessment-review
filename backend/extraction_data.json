@@ -1,5 +1,6 @@
 {
   "subject": "Biology",
+  "engine": "simulated",
   "pageCount": 8,
   "questions": [
     {
@@ -9,7 +10,7 @@
       "marks": 2,
       "awarded": 0,
       "text": "Which blood vessel carries blood away from the heart?",
-      "feedback": "No response matching this question was found. Note: the sheet region labelled 'Q1' contains photosynthesis content and was semantically mapped to Q3 â€” the handwritten number was not trusted over the content.",
+      "feedback": "No response matching this question was found. Note: the sheet region labelled 'Q1' contains photosynthesis content and was semantically mapped to Q3 — the handwritten number was not trusted over the content.",
       "answer": null
     },
     {
@@ -23,8 +24,8 @@
       "answer": {
         "detectedNumber": "Q2",
         "confidence": 0.95,
-        "mappingReason": "Semantic match on 'chloroplast' â€” exactly the organelle asked for; the handwritten label 'Q2' independently agrees with the content evidence.",
-        "transcription": "The process mainly occurs in the chloroplast of the plant cell. It has two main stages: 1. Light reaction â€” captures light energy. 2. Dark reaction â€” uses energy to make glucose.",
+        "mappingReason": "Semantic match on 'chloroplast' — exactly the organelle asked for; the handwritten label 'Q2' independently agrees with the content evidence.",
+        "transcription": "The process mainly occurs in the chloroplast of the plant cell. It has two main stages: 1. Light reaction — captures light energy. 2. Dark reaction — uses energy to make glucose.",
         "isMultiPage": false,
         "regions": [
           {
@@ -52,8 +53,8 @@
       "answer": {
         "detectedNumber": "Q1 (label mismatch)",
         "confidence": 0.86,
-        "mappingReason": "Handwritten label reads 'Q1', but the content â€” photosynthesis explanation, the 6COâ‚‚ + 6Hâ‚‚O equation with chlorophyll, and the labelled plant diagram â€” semantically matches Q3. Content evidence overrides the handwritten number. Two regions: written explanation and equation/diagram.",
-        "transcription": "Photosynthesis is the process used by green plants and some other organisms to convert light energy into chemical energy. 6COâ‚‚ + 6Hâ‚‚O â†’ (light, chlorophyll) Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚, with a labelled diagram (sunlight, COâ‚‚ in, Oâ‚‚ out, water).",
+        "mappingReason": "Handwritten label reads 'Q1', but the content — photosynthesis explanation, the 6CO₂ + 6H₂O equation with chlorophyll, and the labelled plant diagram — semantically matches Q3. Content evidence overrides the handwritten number. Two regions: written explanation and equation/diagram.",
+        "transcription": "Photosynthesis is the process used by green plants and some other organisms to convert light energy into chemical energy. 6CO₂ + 6H₂O → (light, chlorophyll) C₆H₁₂O₆ + 6O₂, with a labelled diagram (sunlight, CO₂ in, O₂ out, water).",
         "isMultiPage": false,
         "regions": [
           {
@@ -75,7 +76,7 @@
             "w": 0.75,
             "h": 0.385,
             "questionLabelDetected": null,
-            "extractedText": "6COâ‚‚ + 6Hâ‚‚O â†’ (Light, Chlorophyll) Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚; plant diagram labelled sunlight, carbon dioxide, oxygen, water.",
+            "extractedText": "6CO₂ + 6H₂O → (Light, Chlorophyll) C₆H₁₂O₆ + 6O₂; plant diagram labelled sunlight, carbon dioxide, oxygen, water.",
             "semanticQuestionId": "q3"
           }
         ]
@@ -88,7 +89,7 @@
       "marks": 2,
       "awarded": 0,
       "text": "Describe the flow of blood through the human heart starting from the right atrium and ending at the aorta; include the names of valves crossed.",
-      "feedback": "No matching response was found on the answer sheet â€” this question appears unanswered.",
+      "feedback": "No matching response was found on the answer sheet — this question appears unanswered.",
       "answer": null
     },
     {
@@ -103,7 +104,7 @@
         "detectedNumber": "5",
         "confidence": 0.93,
         "mappingReason": "Diagram content recognized as an alveolus with capillary and gas-exchange arrows; the handwritten label '5' agrees with the content evidence.",
-        "transcription": "Labelled diagram of an alveolus: alveolar sac, capillary, Oâ‚‚ in / COâ‚‚ out arrows.",
+        "transcription": "Labelled diagram of an alveolus: alveolar sac, capillary, O₂ in / CO₂ out arrows.",
         "isMultiPage": false,
         "regions": [
           {
@@ -114,7 +115,7 @@
             "w": 0.805,
             "h": 0.585,
             "questionLabelDetected": "5",
-            "extractedText": "Alveolus diagram: alveolar sac, capillary, Oâ‚‚/COâ‚‚ exchange arrows.",
+            "extractedText": "Alveolus diagram: alveolar sac, capillary, O₂/CO₂ exchange arrows.",
             "semanticQuestionId": "q5"
           }
         ]
@@ -127,7 +128,7 @@
       "marks": 5,
       "awarded": 4,
       "text": "Draw a neat labelled diagram of the human digestive system (stomach, small intestine, large intestine, liver, pancreas) and label the site where most absorption occurs.",
-      "feedback": "Good diagram and the absorption site is labelled; the pancreas label is unclear â€” one mark deducted.",
+      "feedback": "Good diagram and the absorption site is labelled; the pancreas label is unclear — one mark deducted.",
       "answer": {
         "detectedNumber": "6",
         "confidence": 0.88,
@@ -156,11 +157,11 @@
       "marks": 5,
       "awarded": 5,
       "text": "Draw and label a nephron (Bowman's capsule, glomerulus, proximal tubule, loop of Henle, distal tubule, collecting duct).",
-      "feedback": "All six structures are labelled correctly â€” excellent work.",
+      "feedback": "All six structures are labelled correctly — excellent work.",
       "answer": {
         "detectedNumber": "7",
         "confidence": 0.96,
-        "mappingReason": "Diagram content recognized as a nephron â€” all six requested structure labels detected in the drawing; the handwritten label '7' agrees.",
+        "mappingReason": "Diagram content recognized as a nephron — all six requested structure labels detected in the drawing; the handwritten label '7' agrees.",
         "transcription": "Nephron diagram: Bowman's capsule, glomerulus, proximal tubule, loop of Henle, distal tubule, collecting duct.",
         "isMultiPage": false,
         "regions": [
@@ -247,7 +248,7 @@
       "answer": {
         "detectedNumber": "10?",
         "confidence": 0.55,
-        "mappingReason": "Content mentions 'xylem' and 'lignified walls' (semantic match), but the handwritten label is ambiguous (could read '10' or '16') and the region sits between differently-numbered answers â€” flagged for review rather than confidently mapped.",
+        "mappingReason": "Content mentions 'xylem' and 'lignified walls' (semantic match), but the handwritten label is ambiguous (could read '10' or '16') and the region sits between differently-numbered answers — flagged for review rather than confidently mapped.",
         "transcription": "Xylem vessels have lignified walls which keep them rigid so water moves up in a column.",
         "isMultiPage": false,
         "regions": [
@@ -271,13 +272,13 @@
       "subPart": "a",
       "marks": 2,
       "awarded": 2,
-      "text": "A diagram shows two potted plants â€” Plant A in bright light with broad green leaves, Plant B kept in dim light with pale, elongated leaves. Identify the condition shown by Plant B.",
+      "text": "A diagram shows two potted plants — Plant A in bright light with broad green leaves, Plant B kept in dim light with pale, elongated leaves. Identify the condition shown by Plant B.",
       "feedback": "Correctly identified etiolation in Plant B caused by insufficient light.",
       "answer": {
         "detectedNumber": "11(a)",
         "confidence": 0.81,
-        "mappingReason": "Semantic match on 'etiolation' and the pale/elongated description; written out-of-order (below 11(b)) on the page â€” the explicit subpart label '11(a)' and content agree.",
-        "transcription": "Plant B shows etiolation â€” pale, elongated growth caused by lack of light.",
+        "mappingReason": "Semantic match on 'etiolation' and the pale/elongated description; written out-of-order (below 11(b)) on the page — the explicit subpart label '11(a)' and content agree.",
+        "transcription": "Plant B shows etiolation — pale, elongated growth caused by lack of light.",
         "isMultiPage": false,
         "regions": [
           {
@@ -288,7 +289,7 @@
             "w": 0.81,
             "h": 0.275,
             "questionLabelDetected": "11(a)",
-            "extractedText": "Plant B shows etiolation â€” pale elongated growth from lack of light.",
+            "extractedText": "Plant B shows etiolation — pale elongated growth from lack of light.",
             "semanticQuestionId": "q11a"
           }
         ]
@@ -305,7 +306,7 @@
       "answer": {
         "detectedNumber": "11(b)",
         "confidence": 0.86,
-        "mappingReason": "Semantic match on the suggested recovery measure; written out-of-order (above 11(a)) on the page â€” the explicit subpart label '11(b)' and content agree.",
+        "mappingReason": "Semantic match on the suggested recovery measure; written out-of-order (above 11(a)) on the page — the explicit subpart label '11(b)' and content agree.",
         "transcription": "Move Plant B to bright sunlight and water it regularly.",
         "isMultiPage": false,
         "regions": [
@@ -330,12 +331,12 @@
       "marks": 5,
       "awarded": 4,
       "text": "A resting person has tidal volume (air per breath) of 0.5 L and breathes 12 times per minute. Calculate the minute ventilation.",
-      "feedback": "Minute ventilation computed correctly (0.5 Ã— 12 = 6 L/min); include units at every step.",
+      "feedback": "Minute ventilation computed correctly (0.5 × 12 = 6 L/min); include units at every step.",
       "answer": {
         "detectedNumber": "12",
         "confidence": 0.78,
-        "mappingReason": "Numeric working (0.5 Ã— 12 = 6 L/min) matches this question's given values â€” mapped on content; the working continues onto the next page (multi-page answer).",
-        "transcription": "Minute ventilation = tidal volume Ã— breaths per minute = 0.5 Ã— 12 = 6 L/min. (working continues on next page)",
+        "mappingReason": "Numeric working (0.5 × 12 = 6 L/min) matches this question's given values — mapped on content; the working continues onto the next page (multi-page answer).",
+        "transcription": "Minute ventilation = tidal volume × breaths per minute = 0.5 × 12 = 6 L/min. (working continues on next page)",
         "isMultiPage": true,
         "regions": [
           {
@@ -346,7 +347,7 @@
             "w": 0.81,
             "h": 0.275,
             "questionLabelDetected": "12",
-            "extractedText": "Minute ventilation = 0.5 Ã— 12 = 6 L/min.",
+            "extractedText": "Minute ventilation = 0.5 × 12 = 6 L/min.",
             "semanticQuestionId": "q12"
           },
           {
@@ -370,12 +371,12 @@
       "marks": 5,
       "awarded": 4,
       "text": "If dead space is 0.15 L per breath, calculate the alveolar ventilation per minute. Show working.",
-      "feedback": "Correct method â€” (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min; a small rounding slip in the final value.",
+      "feedback": "Correct method — (0.5 − 0.15) × 12 = 4.2 L/min; a small rounding slip in the final value.",
       "answer": {
         "detectedNumber": "13",
         "confidence": 0.92,
-        "mappingReason": "Numeric working ((0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min) matches this question's given values; handwritten label '13' agrees.",
-        "transcription": "Alveolar ventilation = (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min.",
+        "mappingReason": "Numeric working ((0.5 − 0.15) × 12 = 4.2 L/min) matches this question's given values; handwritten label '13' agrees.",
+        "transcription": "Alveolar ventilation = (0.5 − 0.15) × 12 = 4.2 L/min.",
         "isMultiPage": false,
         "regions": [
           {
@@ -386,7 +387,7 @@
             "w": 0.81,
             "h": 0.275,
             "questionLabelDetected": "13",
-            "extractedText": "Alveolar ventilation = (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min.",
+            "extractedText": "Alveolar ventilation = (0.5 − 0.15) × 12 = 4.2 L/min.",
             "semanticQuestionId": "q13"
           }
         ]
@@ -399,8 +400,8 @@
       "confidence": 0.42,
       "detectedNumber": "1",
       "conflictWith": "q3",
-      "reason": "Region labelled 'Q1' with photosynthesis content â€” semantically identical to the answer already mapped to Q3 (page 1). Possible duplicate or re-attempt rather than a new answer.",
-      "transcription": "Photosynthesis is the process used by green plants â€¦ (repeated attempt of the answer mapped to Q3)",
+      "reason": "Region labelled 'Q1' with photosynthesis content — semantically identical to the answer already mapped to Q3 (page 1). Possible duplicate or re-attempt rather than a new answer.",
+      "transcription": "Photosynthesis is the process used by green plants … (repeated attempt of the answer mapped to Q3)",
       "region": {
         "regionId": "r15",
         "page": 8,
@@ -409,7 +410,7 @@
         "w": 0.805,
         "h": 0.585,
         "questionLabelDetected": "1",
-        "extractedText": "Photosynthesis is the process used by green plants â€¦ (repeat)"
+        "extractedText": "Photosynthesis is the process used by green plants … (repeat)"
       }
     }
   ]

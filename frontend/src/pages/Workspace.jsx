@@ -285,6 +285,8 @@ export default function Workspace() {
   const [expanded, setExpanded] = useState(() => new Set());
   const [zoom, setZoom] = useState(100);
   const [currentPage, setCurrentPage] = useState(1);
+  const [filter, setFilter] = useState("all"); // all|answered|unanswered|review|unmatched
+  const [mobileTab, setMobileTab] = useState("questions"); // questions|sheet (below lg)
 
   const viewerRef = useRef(null);
   const pageRefs = useRef({});
@@ -297,6 +299,12 @@ export default function Workspace() {
   const pageCount = extraction?.pageCount ?? 0;
   const pages = useMemo(() => Array.from({ length: pageCount }, (_, i) => i + 1), [pageCount]);
   const summary = useMemo(() => computeSummary(extraction), [extraction]);
+
+  const visibleQuestions = useMemo(() => {
+    if (filter === "all") return questions;
+    if (filter === "unmatched") return [];
+    return questions.filter((q) => questionStatus(q) === filter);
+  }, [questions, filter]);
 
   const regionsByPage = useMemo(() => {
     const map = {};
@@ -366,14 +374,15 @@ export default function Workspace() {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       e.preventDefault();
-      const i = questions.findIndex((q) => q.id === selectedQuestionId);
-      const next = e.key === "ArrowDown" ? Math.min(i + 1, questions.length - 1) : Math.max(i - 1, 0);
-      const q = questions[next === -1 ? 0 : next];
+      const list = visibleQuestions;
+      const i = list.findIndex((q) => q.id === selectedQuestionId);
+      const next = e.key === "ArrowDown" ? Math.min(i + 1, list.length - 1) : Math.max(i - 1, 0);
+      const q = list[next === -1 ? 0 : next];
       if (q) selectQuestion(q.id, { scrollList: true });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [questions, selectedQuestionId, selectQuestion]);
+  }, [visibleQuestions, selectedQuestionId, selectQuestion]);
 
   const goToPage = useCallback((n) => {
     const el = pageRefs.current[n];
@@ -398,9 +407,33 @@ export default function Workspace() {
 
   return (
     <AppShell collapsed>
-      <div className="h-full flex gap-3 min-h-0">
+      <div className="h-full flex flex-col gap-2 min-h-0">
+        {/* Below lg: switch between the two panels instead of shrinking them */}
+        <div className="lg:hidden flex-none flex rounded-xl bg-white p-1 gap-1 shadow-sm">
+          {[
+            ["questions", "Questions"],
+            ["sheet", "Answer Sheet"],
+          ].map(([tab, label]) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setMobileTab(tab)}
+              className={`flex-1 h-9 rounded-lg text-[13px] font-bold transition-colors ${
+                mobileTab === tab ? "bg-[#1c1c1c] text-white" : "text-[#8d897f] hover:bg-[#f5f3ef]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex-1 min-h-0 flex gap-3">
         {/* Left: extracted questions */}
-        <section className="w-[46%] min-w-[420px] rounded-2xl bg-[#f0eeea] flex flex-col min-h-0 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.2)]">
+        <section
+          className={`${
+            mobileTab === "questions" ? "flex" : "hidden"
+          } lg:flex w-full lg:w-[46%] lg:min-w-[420px] rounded-2xl bg-[#f0eeea] flex-col min-h-0 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.2)]`}
+        >
           <div className="flex-none px-5 pt-4 pb-3">
             <div className="flex items-center justify-between">
               <h2 className="text-[15.5px] font-bold">
@@ -416,33 +449,77 @@ export default function Workspace() {
                 {allExpanded ? "Collapse All" : "Expand All"}
               </button>
             </div>
+            {/* Summary chips double as status filters */}
             <div className="mt-2.5 flex items-center gap-2 flex-wrap text-[12px] font-bold" data-testid="summary-bar">
-              <span className="px-2.5 py-1 rounded-lg bg-[#1c1c1c] text-white tabular-nums">
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className={`px-2.5 py-1 rounded-lg bg-[#1c1c1c] text-white tabular-nums transition-shadow ${
+                  filter === "all" ? "ring-2 ring-[#1c1c1c]/25" : "hover:ring-2 hover:ring-[#1c1c1c]/15"
+                }`}
+              >
                 Score {summary.obtained}/{summary.total} · {summary.pct}%
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#e4f3e4] text-[#2e7d32]">
+              </button>
+              <button
+                type="button"
+                data-testid="filter-answered"
+                onClick={() => setFilter(filter === "answered" ? "all" : "answered")}
+                aria-pressed={filter === "answered"}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#e4f3e4] text-[#2e7d32] transition-shadow ${
+                  filter === "answered" ? "ring-2 ring-[#2e7d32]/40" : "hover:ring-2 hover:ring-[#2e7d32]/20"
+                }`}
+              >
                 <CheckCircle2 className="w-3.5 h-3.5" /> {summary.answered} Answered
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#f3f1ec] text-[#8d897f]">
+              </button>
+              <button
+                type="button"
+                data-testid="filter-unanswered"
+                onClick={() => setFilter(filter === "unanswered" ? "all" : "unanswered")}
+                aria-pressed={filter === "unanswered"}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#f3f1ec] text-[#8d897f] transition-shadow ${
+                  filter === "unanswered" ? "ring-2 ring-[#8d897f]/40" : "hover:ring-2 hover:ring-[#8d897f]/20"
+                }`}
+              >
                 <MinusCircle className="w-3.5 h-3.5" /> {summary.unanswered} Unanswered
-              </span>
+              </button>
               {summary.review > 0 && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#fdf1df] text-[#c77414]">
+                <button
+                  type="button"
+                  data-testid="filter-review"
+                  onClick={() => setFilter(filter === "review" ? "all" : "review")}
+                  aria-pressed={filter === "review"}
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#fdf1df] text-[#c77414] transition-shadow ${
+                    filter === "review" ? "ring-2 ring-[#c77414]/40" : "hover:ring-2 hover:ring-[#c77414]/20"
+                  }`}
+                >
                   <TriangleAlert className="w-3.5 h-3.5" /> {summary.review} Review
-                </span>
+                </button>
               )}
               {summary.unmatched > 0 && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#fde7e7] text-[#d32f2f]">
+                <button
+                  type="button"
+                  data-testid="filter-unmatched"
+                  onClick={() => setFilter(filter === "unmatched" ? "all" : "unmatched")}
+                  aria-pressed={filter === "unmatched"}
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#fde7e7] text-[#d32f2f] transition-shadow ${
+                    filter === "unmatched" ? "ring-2 ring-[#d32f2f]/40" : "hover:ring-2 hover:ring-[#d32f2f]/20"
+                  }`}
+                >
                   <CircleSlash className="w-3.5 h-3.5" /> {summary.unmatched} Unmatched
-                </span>
+                </button>
               )}
-              {assessment.isDemo && (
-                <span className="px-2 py-1 rounded-lg bg-[#eef1fb] text-[#3d5bd9]">Simulated AI</span>
-              )}
+              <span className="px-2 py-1 rounded-lg bg-[#eef1fb] text-[#3d5bd9]">
+                {extraction?.engine === "simulated" || !extraction?.engine ? "Simulated AI" : "Gemini AI"}
+              </span>
             </div>
           </div>
           <div className="flex-1 min-h-0 overflow-y-auto px-3.5 pb-4 space-y-2.5">
-            {questions.map((q) => (
+            {visibleQuestions.length === 0 && filter !== "unmatched" && (
+              <div className="py-10 text-center text-[13px] font-semibold text-[#a5a199]">
+                No questions match this filter.
+              </div>
+            )}
+            {visibleQuestions.map((q) => (
               <QuestionRow
                 key={q.id}
                 q={q}
@@ -463,7 +540,7 @@ export default function Workspace() {
               />
             ))}
 
-            {unmatched.length > 0 && (
+            {unmatched.length > 0 && (filter === "all" || filter === "unmatched") && (
               <div className="pt-2 space-y-2.5">
                 <div className="px-1 text-[13px] font-bold text-[#8d897f] uppercase tracking-wide">
                   Unmatched Answers ({unmatched.length})
@@ -490,7 +567,11 @@ export default function Workspace() {
         </section>
 
         {/* Right: answer sheet viewer */}
-        <section className="flex-1 rounded-2xl overflow-hidden flex flex-col min-h-0 bg-[#3d3b38] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)]">
+        <section
+          className={`${
+            mobileTab === "sheet" ? "flex" : "hidden"
+          } lg:flex flex-1 rounded-2xl overflow-hidden flex-col min-h-0 bg-[#3d3b38] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)]`}
+        >
           <div className="flex-none h-[58px] bg-[#242320] flex items-center px-5 gap-3">
             <h2 className="text-[15px] font-bold text-white">Answer Sheet</h2>
             <div className="ml-auto flex items-center gap-2.5">
@@ -577,8 +658,13 @@ export default function Workspace() {
                     // its content semantically maps to — never by label alone.
                     if (r.semanticQuestionId && r.semanticQuestionId !== q.id) return null;
                     const active = selectedQuestionId === q.id;
-                    const color = active ? "#f4581c" : "#3fa14a";
-                    const label = `Q${q.number}${q.subPart || ""}${
+                    const status = questionStatus(q);
+                    // Status colours: green = fully correct, orange = partial or
+                    // needs-review, selection always highlights in brand orange.
+                    const statusColor =
+                      status === "review" || q.awarded < q.marks ? "#e8912d" : "#3fa14a";
+                    const color = active ? "#f4581c" : statusColor;
+                    const label = `Q${q.number}${q.subPart ? `(${q.subPart})` : ""} · ${q.awarded}/${q.marks}${
                       q.answer.regions.length > 1 ? ` · ${idx + 1}/${q.answer.regions.length}` : ""
                     }`;
                     return (
@@ -587,7 +673,8 @@ export default function Workspace() {
                         ref={(el) => (regionRefs.current[`${q.id}-${idx}`] = el)}
                         data-testid={`region-${q.id}-${idx}`}
                         onClick={() => selectQuestion(q.id, { scrollList: true })}
-                        className="absolute rounded-lg cursor-pointer transition-shadow"
+                        title={`Q${q.number}${q.subPart ? `(${q.subPart})` : ""} — ${q.awarded}/${q.marks}`}
+                        className="absolute rounded-lg cursor-pointer transition-all hover:brightness-110"
                         style={{
                           left: `${r.x * 100}%`,
                           top: `${r.y * 100}%`,
@@ -595,11 +682,15 @@ export default function Workspace() {
                           height: `${r.h * 100}%`,
                           border: `3px solid ${color}`,
                           boxShadow: active ? "0 0 0 4px rgba(244,88,28,0.25)" : "none",
-                          background: active ? "rgba(244,88,28,0.06)" : "rgba(63,161,74,0.04)",
+                          background: active
+                            ? "rgba(244,88,28,0.06)"
+                            : statusColor === "#e8912d"
+                            ? "rgba(232,145,45,0.05)"
+                            : "rgba(63,161,74,0.04)",
                         }}
                       >
                         <span
-                          className="absolute -top-[26px] left-[-3px] px-2.5 py-0.5 rounded-t-md rounded-br-md text-[12.5px] font-bold text-white underline underline-offset-2"
+                          className="absolute -top-[26px] left-[-3px] px-2.5 py-0.5 rounded-t-md rounded-br-md text-[12.5px] font-bold text-white whitespace-nowrap"
                           style={{ background: color }}
                         >
                           {label}
@@ -612,6 +703,7 @@ export default function Workspace() {
             </div>
           </div>
         </section>
+        </div>
       </div>
     </AppShell>
   );

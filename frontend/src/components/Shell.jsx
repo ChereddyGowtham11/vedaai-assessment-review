@@ -3,26 +3,27 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import {
   ArrowLeft,
+  BarChart3,
   Bell,
+  BookOpen,
   ChevronDown,
   ChevronsRight,
   ClipboardList,
-  FileText,
   HelpCircle,
-  LayoutGrid,
   PanelLeft,
-  PieChart,
-  Presentation,
   Settings,
   Sparkles,
+  Users,
 } from "lucide-react";
+import { useAssessment } from "@/lib/store";
+import { titleFromFilename } from "@/data/assessment";
 
 export const NAV_ITEMS = [
-  { icon: LayoutGrid, label: "Home", slug: "home" },
-  { icon: Presentation, label: "My Classroom", slug: "my-classroom" },
-  { icon: FileText, label: "Assignments", slug: "assignments" },
   { icon: ClipboardList, label: "Exams", slug: "exams" },
-  { icon: PieChart, label: "My Library", slug: "my-library" },
+  { icon: Sparkles, label: "AI Review", slug: "ai-review" },
+  { icon: BookOpen, label: "Question Bank", slug: "question-bank" },
+  { icon: Users, label: "Students", slug: "students" },
+  { icon: BarChart3, label: "Reports", slug: "reports" },
 ];
 
 // Which sidebar item is active for the current route. The assessment flow
@@ -189,22 +190,49 @@ export function Sidebar({ collapsed, onToggleCollapsed }) {
 
 export function TopBar() {
   const nav = useNavigate();
+  const { assessment } = useAssessment();
+  const engine = assessment?.extraction?.engine;
+  const examTitle = assessment
+    ? titleFromFilename(assessment.questionPaper?.name, "Assessment Review")
+    : null;
   return (
     <header className="h-[56px] flex-none m-3 mb-0 rounded-2xl bg-[#f0eeea]/80 flex items-center px-3 gap-3">
       <button
         type="button"
         data-testid="topbar-back"
-        onClick={() => nav(-1)}
-        className="w-9 h-9 rounded-full grid place-items-center text-[#1c1c1c] hover:bg-white transition-colors"
+        onClick={() => nav("/")}
+        title="Back to Exams"
+        className="h-9 pl-2 pr-3 rounded-full flex items-center gap-1.5 text-[#1c1c1c] hover:bg-white transition-colors"
       >
         <ArrowLeft className="w-[18px] h-[18px]" />
+        <span className="hidden md:inline text-[13px] font-semibold font-app">Back to Exams</span>
       </button>
-      <div className="flex items-center gap-2 text-[#b3afa6]">
-        <ClipboardList className="w-4 h-4" />
-        <span className="text-[14px] font-medium font-app">Exams</span>
+      <div className="flex items-center gap-2 min-w-0">
+        <ClipboardList className="w-4 h-4 flex-none text-[#b3afa6]" />
+        <span className="text-[14px] font-medium font-app text-[#b3afa6] flex-none">Exams</span>
+        {examTitle && (
+          <>
+            <span className="text-[#d5d2ca] flex-none">/</span>
+            <span className="text-[14px] font-bold font-app text-[#1c1c1c] truncate" data-testid="exam-title">
+              {examTitle}
+            </span>
+          </>
+        )}
       </div>
 
       <div className="ml-auto flex items-center gap-2">
+        {engine && (
+          <span
+            data-testid="ai-status"
+            title={engine === "simulated" ? "AI pipeline simulated — set GEMINI_API_KEY for live extraction" : `Extraction by ${engine}`}
+            className={`hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11.5px] font-bold font-app ${
+              engine === "simulated" ? "bg-[#eef1fb] text-[#3d5bd9]" : "bg-[#e4f3e4] text-[#2e7d32]"
+            }`}
+          >
+            <Sparkles className="w-3 h-3" />
+            {engine === "simulated" ? "AI · Simulated" : "AI · Gemini"}
+          </span>
+        )}
         <button
           type="button"
           title="Help"

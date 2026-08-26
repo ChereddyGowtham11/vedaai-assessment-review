@@ -27,18 +27,54 @@ Built for the VedaAI hiring assignment, following the
      and assign unmatched answers to questions.
 
 The demo extraction deliberately includes an unanswered question, an out-of-order
-subpart pair (11(b) before 11(a)), a multi-page answer, a low-confidence mapping
-and an unmatched answer.
+subpart pair (student wrote 11(b) before 11(a)), a multi-page answer, a low-confidence
+mapping and a possible-duplicate answer with a teacher conflict-resolution flow.
+
+## Semantic-first answer mapping
+
+The handwritten question number is treated as **one weak signal, never an absolute
+mapping**. Every answer region stores both `questionLabelDetected` (what the student
+wrote) and `semanticQuestionId` (the question its content actually matches). Priority:
+
+1. Semantic similarity between question text and answer content
+2. OCR/text evidence from the answer
+3. Diagram/image understanding
+4. Handwritten question number
+5. Page position (weak fallback only)
+
+Demonstrated in the test data: the sheet region labelled **"Q1"** contains
+photosynthesis content, so it maps to **Q3** (two tight regions: explanation +
+equation/diagram) and actual Q1 is honestly reported unanswered. The viewer asserts
+`region.semanticQuestionId === question.id` before rendering any highlight, and a
+debug mode (`localStorage.setItem('veda_debug','1')`) logs the full mapping evidence.
+
+## AI model
+
+- **Engine** — Google **Gemini** (`gemini-2.5-flash`, free tier). Both documents are
+  sent to the model with a strict JSON-contract prompt (questions, marks, grading,
+  feedback, semantic mapping with normalized bounding boxes); the response is
+  normalized/validated before use.
+- **Where it runs** — locally in the FastAPI backend, and on the deployed site as a
+  Netlify Function (`/api/extract`). Set `GEMINI_API_KEY` (backend env, or Netlify
+  environment variable) to enable it.
+- **Fallback** — with no key, or on any API failure, the app uses a bundled
+  simulated extraction of the included sample documents, so it always works. The
+  active engine is shown in the UI (`AI · Gemini` / `AI · Simulated`).
 
 ## Stack
 
 - **Frontend** — React 19 (CRA + craco), Tailwind CSS, Radix/shadcn components, lucide icons.
 - **Backend** — FastAPI + MongoDB (Motor). Endpoints:
   - `POST /api/assessments` — multipart upload, validation (type + 10MB), page counting.
-  - `POST /api/assessments/{id}/extract` — runs the extraction pipeline (currently a
-    simulated pipeline returning the same JSON contract a real OCR + LLM pipeline would).
+  - `POST /api/assessments/{id}/extract` — Gemini extraction when configured,
+    simulated result otherwise (identical JSON contract either way).
   - `GET /api/assessments/{id}`
-- If the backend is unreachable the frontend falls back to the bundled demo extraction,
+- **Serverless** — `frontend/netlify/functions/extract.mjs` provides the same
+  extraction on the deployed site with no separate backend hosting.
+- **Tests** — `backend/tests/` covers document validation, the extraction contract
+  (printed order, subparts, 50-mark total, normalized/stamped regions, multi-page,
+  duplicate conflict) and the AI response normalizer. Run: `python -m pytest`.
+- If no AI is reachable the frontend falls back to the bundled demo extraction,
   so the product is always demoable. Server-rejected uploads surface human-readable errors.
 
 ## Run locally

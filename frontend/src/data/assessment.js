@@ -41,6 +41,7 @@ const answer = (detectedNumber, confidence, mappingReason, transcription, ...reg
 
 export const EXTRACTION_FALLBACK = {
   subject: "Biology",
+  engine: "simulated",
   pageCount: 8,
   questions: [
     { id: "q1", number: "1", subPart: null, marks: 2, awarded: 0,
@@ -171,6 +172,14 @@ export function buildFallbackAssessment(files) {
       : { name: "student_1_answer_sheet.pdf", sizeBytes: 8 * 1024 * 1024, pages: 6 },
     extraction: EXTRACTION_FALLBACK,
   };
+}
+
+// "Class_10_biology_unit_test.pdf" -> "Class 10 Biology Unit Test"
+export function titleFromFilename(name, fallback = "Assessment") {
+  if (!name) return fallback;
+  const base = name.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim();
+  if (!base) return fallback;
+  return base.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function formatBytes(bytes) {

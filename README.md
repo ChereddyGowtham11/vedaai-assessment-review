@@ -5,6 +5,8 @@ A web application where a teacher uploads a **printed question paper** and a stu
 in order, every answer located on the sheet with an exact bounding-box highlight, mapped
 to its question with a confidence score, and graded with AI feedback.
 
+**Live demo:** https://vedaai-assessment-review.netlify.app
+
 Built for the VedaAI hiring assignment, following the
 [reference Figma](https://www.figma.com/design/GEjt1rt1s7AXvkcr4t8muE/VedaAI-Hiring-Assignment).
 

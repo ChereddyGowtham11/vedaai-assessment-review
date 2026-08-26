@@ -4,6 +4,7 @@ import { AssessmentProvider } from "@/lib/store";
 import Upload from "@/pages/Upload";
 import Processing from "@/pages/Processing";
 import Workspace from "@/pages/Workspace";
+import Section from "@/pages/Section";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Route path="/" element={<Upload />} />
           <Route path="/processing" element={<Processing />} />
           <Route path="/review" element={<Workspace />} />
+          <Route path="/section/:slug" element={<Section />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

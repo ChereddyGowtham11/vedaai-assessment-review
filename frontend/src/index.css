@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 8% 5%;
+    --foreground: 220 10% 96%;
+    --card: 220 8% 8%;
+    --card-foreground: 220 10% 96%;
+    --popover: 220 8% 8%;
+    --popover-foreground: 220 10% 96%;
+    --primary: 25 92% 44%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 220 6% 12%;
+    --secondary-foreground: 220 10% 96%;
+    --muted: 220 6% 12%;
+    --muted-foreground: 220 8% 62%;
+    --accent: 220 6% 14%;
+    --accent-foreground: 220 10% 96%;
+    --destructive: 350 82% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 6% 16%;
+    --input: 220 6% 16%;
+    --ring: 25 92% 44%;
+    --radius: 0.375rem;
+    --emerald: 158 84% 34%;
+    --amber: 35 92% 51%;
+    --rose: 350 82% 50%;
+    --blue: 218 74% 53%;
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e8e6e1;
+  color: #1c1c1c;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+.font-app {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.55; }
+}
+.animate-sparkle {
+  animation: sparkle 1.4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+  background-clip: padding-box;
+}
+
+/* Utility classes */
+.grain {
+  background-image:
+    radial-gradient(1px 1px at 25% 15%, rgba(255, 255, 255, 0.015), transparent),
+    radial-gradient(1px 1px at 75% 65%, rgba(255, 255, 255, 0.02), transparent),
+    radial-gradient(1px 1px at 15% 85%, rgba(255, 255, 255, 0.012), transparent);
+}
+
+.dashed-grid {
+  background-image:
+    linear-gradient(hsl(220 6% 14%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(220 6% 14%) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+@keyframes pulseBox {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+.animate-pulse-box {
+  animation: pulseBox 1.6s ease-in-out infinite;
+}
+
+@keyframes marchingAnts {
+  to { background-position: 12px 0, -12px 0, 0 -12px, 0 12px; }
+}
+.marching-ants {
+  background:
+    linear-gradient(90deg, hsl(var(--amber)) 50%, transparent 0) repeat-x 0 0 / 12px 1px,
+    linear-gradient(90deg, hsl(var(--amber)) 50%, transparent 0) repeat-x 0 100% / 12px 1px,
+    linear-gradient(0deg, hsl(var(--amber)) 50%, transparent 0) repeat-y 0 0 / 1px 12px,
+    linear-gradient(0deg, hsl(var(--amber)) 50%, transparent 0) repeat-y 100% 0 / 1px 12px;
+  animation: marchingAnts 0.6s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Selection */
+::selection {
+  background: rgba(217, 119, 6, 0.35);
+  color: #fff;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+button, [role="button"] {
+  cursor: pointer;
+}

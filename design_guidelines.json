@@ -1,0 +1,201 @@
+{
+  "project_name": "VedaAI - AI Assessment Review",
+  "archetype": "The Swiss & Editorial Intelligence Pro (Linear + Notion + Document AI)",
+  "design_philosophy": {
+    "core_identity": "High-density, professional document intelligence workspace with precision typography, subtle 1px structural borders, and editorial authority. Strictly NO purple/violet AI gradients, NO generic SaaS cards, NO giant hero sections, NO random glassmorphism.",
+    "emotional_tone": "Precise, authoritative, dense, effortless, trustworthy, editorial.",
+    "key_inspirations": ["Linear.app workspace density and keyboard-first navigation", "Notion document typography and structured properties", "Professional EdTech & Financial Document Intelligence tools"],
+    "surface_strategy": "Sharp structural grid lines, 6px-8px subtle border radii, crisp contrast between canvas (#0C0D0E dark / #FBFBFB light) and panels (#141517 dark / #FFFFFF light), 1px solid borders with 8-12% opacity."
+  },
+  "theme_modes": {
+    "default": "dark",
+    "support_toggle": true,
+    "dark_palette": {
+      "bg_app": "#0C0D0E",
+      "bg_panel": "#141517",
+      "bg_panel_subtle": "#1A1B1E",
+      "bg_card": "#18191C",
+      "bg_active": "#222429",
+      "border_default": "#2A2C32",
+      "border_subtle": "#1F2025",
+      "text_primary": "#F3F4F6",
+      "text_secondary": "#9CA3AF",
+      "text_muted": "#6B7280",
+      "accent_primary": "#D97706",
+      "accent_primary_hover": "#B45309",
+      "accent_subtle": "rgba(217, 119, 6, 0.12)",
+      "accent_emerald": "#059669",
+      "accent_emerald_subtle": "rgba(5, 150, 105, 0.12)",
+      "accent_rose": "#E11D48",
+      "accent_rose_subtle": "rgba(225, 29, 72, 0.12)",
+      "accent_amber": "#F59E0B",
+      "accent_amber_subtle": "rgba(245, 158, 11, 0.12)",
+      "accent_blue": "#2563EB",
+      "highlight_bbox": "rgba(245, 158, 11, 0.28)",
+      "highlight_bbox_border": "#F59E0B"
+    },
+    "light_palette": {
+      "bg_app": "#F8F9FA",
+      "bg_panel": "#FFFFFF",
+      "bg_panel_subtle": "#F1F3F5",
+      "bg_card": "#FFFFFF",
+      "bg_active": "#E9ECEF",
+      "border_default": "#E2E8F0",
+      "border_subtle": "#EDF2F7",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "text_muted": "#94A3B8",
+      "accent_primary": "#C2410C",
+      "accent_primary_hover": "#9A3412",
+      "accent_subtle": "rgba(194, 65, 12, 0.08)",
+      "accent_emerald": "#047857",
+      "accent_emerald_subtle": "rgba(4, 120, 87, 0.08)",
+      "accent_rose": "#BE123C",
+      "accent_rose_subtle": "rgba(190, 18, 60, 0.08)",
+      "accent_amber": "#D97706",
+      "accent_amber_subtle": "rgba(217, 119, 6, 0.08)",
+      "accent_blue": "#1D4ED8",
+      "highlight_bbox": "rgba(217, 119, 6, 0.22)",
+      "highlight_bbox_border": "#D97706"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Cabinet Grotesk, Outfit, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "body": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "mono": "JetBrains Mono, 'Source Code Pro', Menlo, Monaco, Consolas, monospace"
+    },
+    "scale": {
+      "h1": "text-2xl font-bold tracking-tight",
+      "h2": "text-xl font-semibold tracking-tight",
+      "h3": "text-lg font-medium tracking-tight",
+      "h4": "text-base font-medium",
+      "body_lg": "text-sm font-normal leading-relaxed",
+      "body": "text-xs font-normal leading-normal",
+      "caption": "text-[11px] font-medium tracking-wider uppercase",
+      "mono_label": "font-mono text-xs tracking-tight"
+    },
+    "rules": [
+      "Headings must never use Inter or generic sans. Use Cabinet Grotesk or Outfit with tight tracking.",
+      "Use tabular numerics (font-mono or font-variant-numeric: tabular-nums) for question numbers, marks, confidence scores, and page counters.",
+      "Uppercase metadata labels must have tracking-[0.15em] and small font sizes (10px-11px)."
+    ]
+  },
+  "spacing_and_layout": {
+    "radius": {
+      "card": "rounded-md",
+      "button": "rounded",
+      "badge": "rounded-sm",
+      "input": "rounded-md"
+    },
+    "borders": "1px solid border-border",
+    "grid_structure": {
+      "app_shell": "h-screen w-screen flex flex-col overflow-hidden bg-background text-foreground",
+      "header_height": "h-12 flex-none border-b border-border px-4 flex items-center justify-between",
+      "three_panel_workspace": "flex-1 grid grid-cols-12 gap-0 overflow-hidden divide-x divide-border",
+      "left_panel": "col-span-3 lg:col-span-3 flex flex-col h-full bg-card overflow-hidden",
+      "center_panel": "col-span-4 lg:col-span-4 flex flex-col h-full bg-card/50 overflow-hidden",
+      "right_panel": "col-span-5 lg:col-span-5 flex flex-col h-full bg-background overflow-hidden relative"
+    }
+  },
+  "core_screens_and_components": {
+    "screen_1_upload": {
+      "description": "Dual dropzone screen for Question Paper (PDF/Images) and Student Answer Sheet (PDF/Images) with pre-loaded mock exemplars.",
+      "features": [
+        "Dual dropzone with drag-over visual states and instant PDF preview thumbnails",
+        "Sample dataset selector (e.g. 'Class 12 Physics Midterm', 'Grade 10 Calculus Final', 'Biology Lab Quiz')",
+        "File validation, page count badges, upload status indicators",
+        "Primary action button: 'Start AI Extraction & Mapping' with keyboard shortcut 'Cmd+Enter'"
+      ]
+    },
+    "screen_2_processing": {
+      "description": "Intelligent multi-stage pipeline loader showing realistic progress through document intelligence steps.",
+      "stages": [
+        "PDF Parsing & High-Res Page Rasterization",
+        "Printed Question Segmentation (Subparts 8(a), 8(b) detection)",
+        "Handwritten OCR & Handwriting Text Recognition",
+        "Multi-Signal Answer Mapping (Numeric + Semantic + Spatial alignment)",
+        "Unanswered Detection & Confidence Scoring"
+      ],
+      "visuals": "Progress bar with stage steps, real-time log terminal ticker, structured JSON preview, auto-advance on complete."
+    },
+    "screen_3_three_panel_workspace": {
+      "description": "The main review center combining Question Navigator, Question+Answer Detail, and Document Viewer with synced bounding-box highlights.",
+      "panel_1_navigator": {
+        "header": "Question Navigator with Status Filters & Batch Actions",
+        "filters": ["All", "Mapped", "Needs Review (Low Conf)", "Unanswered", "Unmatched Answers"],
+        "items": "Tree view / List view with subparts (e.g., Q1, Q2(a), Q2(b)), marks weight, confidence badge (High >85%, Med 60-85%, Low <60%), answered indicator."
+      },
+      "panel_2_detail": {
+        "header": "Question & Student Answer Inspector",
+        "sections": [
+          "Printed Question Text + Max Marks + Expected Key",
+          "Extracted Student Answer (OCR text + original snippet crop)",
+          "Mapping Signal Diagnostics (Numeric match % + Semantic similarity % + Spatial location)",
+          "Interactive AI Grading / Teacher Feedback Controls (Marks slider/input, grading rubric checklist, feedback note)",
+          "Manual Remap Action ('Change Mapped Region' button)"
+        ]
+      },
+      "panel_3_document_viewer": {
+        "header": "Interactive Document Canvas with Sync Highlights",
+        "controls": ["Document Switcher (Question Paper vs Answer Sheet)", "Zoom level (+ / - / Fit)", "Page Nav (Prev / Next / Thumbnails)", "Rotate / Grid overlay toggle"],
+        "highlight_overlay": "SVG / Canvas layer rendering exact bounding boxes for current selected question. Highlighting features smooth glow border, label tag (e.g., 'Ans 8(a) - 92% Conf'), multi-page answer jump indicators if answer spans page boundaries."
+      }
+    },
+    "screen_4_summary": {
+      "description": "Final Assessment Summary modal or view showing complete grading metrics.",
+      "metrics": ["Total Questions Mapped", "Unanswered Questions Count", "Low Confidence Reviews Approved", "Total Score (Obtained / Max)", "Grade Classification & Analytics Breakdown"],
+      "actions": ["Export Graded Review (PDF / CSV)", "Send Feedback to Student", "Save Assessment Session"]
+    }
+  },
+  "interactive_behaivors": {
+    "keyboard_shortcuts": [
+      "J / K or Up/Down Arrow: Navigate next/previous question",
+      "1-5 or Number keys: Quickly assign marks",
+      "M: Manual remap trigger",
+      "Cmd+F / Ctrl+F: Search questions",
+      "Tab: Toggle document viewer focus"
+    ],
+    "bounding_box_sync": "Clicking any question in Navigator or Detail view smoothly scrolls the Document Viewer to the exact page and animates the bounding-box highlight into view with a subtle pulsing border.",
+    "manual_mapping_flow": "Clicking 'Manual Remap' lets the teacher draw or select a region directly on the answer sheet document viewer to pair with the selected question."
+  },
+  "image_urls": {
+    "exam_paper_sample": "https://images.unsplash.com/photo-1630032866155-f87ec4d047bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxkb2N1bWVudCUyMGhhbmR3cml0dGVuJTIwcmV2aWV3JTIwc3R1ZGVudCUyMGV4YW0lMjBwYXBlcnxlbnwwfHx8fDE3ODc2ODUyMTJ8MA&ixlib=rb-4.1.0&q=85",
+    "graded_test_desk": "https://images.pexels.com/photos/7013904/pexels-photo-7013904.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "handwritten_notes_close_up": "https://images.unsplash.com/photo-1699275303936-302a8d351a80?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxkb2N1bWVudCUyMGhhbmR3cml0dGVuJTIwcmV2aWV3JTIwc3R1ZGVudCUyMGV4YW0lMjBwYXBlcnxlbnwwfHx8fDE3ODc2ODUyMTJ8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "recommended_icons": [
+      "FileText", "UploadCloud", "CheckCircle2", "AlertTriangle", "HelpCircle", 
+      "Eye", "ZoomIn", "ZoomOut", "Maximize2", "Layers", "Sparkles", "Sliders", 
+      "ChevronRight", "ChevronDown", "ArrowRight", "RefreshCw", "Crosshair", "Award", "Download", "Share2"
+    ]
+  },
+  "testing_requirements": {
+    "data_testid_policy": "All interactive buttons, dropzones, question list items, status filters, grade inputs, zoom controls, document page switcher, and summary stats MUST have explicit data-testid attributes in kebab-case.",
+    "sample_data_testids": [
+      "data-testid=\"upload-question-paper-dropzone\"",
+      "data-testid=\"upload-answer-sheet-dropzone\"",
+      "data-testid=\"start-processing-button\"",
+      "data-testid=\"filter-all-questions\"",
+      "data-testid=\"filter-needs-review\"",
+      "data-testid=\"question-item-q8a\"",
+      "data-testid=\"marks-input-q8a\"",
+      "data-testid=\"approve-mapping-button\"",
+      "data-testid=\"manual-remap-button\"",
+      "data-testid=\"doc-viewer-page-next\"",
+      "data-testid=\"doc-viewer-zoom-in\"",
+      "data-testid=\"bounding-box-q8a\"",
+      "data-testid=\"assessment-summary-button\""
+    ]
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You MUST NOT use purple/violet AI gradients (#7351B7 or #8B5CF6). Use amber/emerald/slate/zinc neutral precision colors.",
+    "Use 1px clean solid borders, subtle background tinting, and compact tabular spacing.",
+    "Ensure the layout is a desktop-first three-panel app shell with h-screen overflow-hidden, so scrolling happens inside individual panel containers.",
+    "Every interaction (selecting question, changing filter, zooming document, mapping answer, adjusting marks) must update state cleanly and reactively.",
+    "Include high-quality realistic mock data with 8+ questions including subparts (8a, 8b, 9a, 9b, 10), realistic OCR snippets, confidence scores, and multi-page handwritten student answer sheets.",
+    "Ensure data-testid attributes exist on all key action buttons, inputs, tabs, and list items for reliable automated testing."
+  ]
+}

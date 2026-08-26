@@ -49,7 +49,7 @@ export function AssessmentProvider({ children }) {
       const questions = a.extraction.questions.map((q) => {
         if (q.id !== qid) return q;
         if (q.answer) {
-          const regions = [...q.answer.regions, item.region];
+          const regions = [...q.answer.regions, { ...item.region, semanticQuestionId: q.id }];
           return {
             ...q,
             answer: {
@@ -69,7 +69,7 @@ export function AssessmentProvider({ children }) {
             mappingReason: "Manually assigned by the teacher.",
             transcription: item.transcription,
             isMultiPage: false,
-            regions: [item.region],
+            regions: [{ ...item.region, semanticQuestionId: qid }],
           },
         };
       });

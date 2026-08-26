@@ -337,6 +337,24 @@ export default function Workspace() {
       const q = questions.find((x) => x.id === id);
       if (q?.answer?.regions?.length) goToRegion(id, 0);
       if (scrollList) rowRefs.current[id]?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Debug validation mode: log the full mapping evidence for the selected
+      // question. Enable with localStorage.setItem('veda_debug', '1').
+      if (process.env.NODE_ENV === "development" || localStorage.getItem("veda_debug") === "1") {
+        // eslint-disable-next-line no-console
+        console.table(
+          (q?.answer?.regions ?? []).map((r) => ({
+            questionId: q.id,
+            questionText: q.text.slice(0, 60),
+            detectedLabel: r.questionLabelDetected ?? q.answer.detectedNumber,
+            semanticMapping: r.semanticQuestionId ?? q.id,
+            confidence: q.answer.confidence,
+            page: r.page,
+            box: `x${r.x} y${r.y} w${r.w} h${r.h}`,
+            reason: q.answer.mappingReason.slice(0, 80),
+          }))
+        );
+      }
     },
     [questions, setSelectedQuestionId, goToRegion]
   );
@@ -555,6 +573,9 @@ export default function Workspace() {
                         </div>
                       );
                     }
+                    // Assertion: a highlight is only rendered for the question
+                    // its content semantically maps to — never by label alone.
+                    if (r.semanticQuestionId && r.semanticQuestionId !== q.id) return null;
                     const active = selectedQuestionId === q.id;
                     const color = active ? "#f4581c" : "#3fa14a";
                     const label = `Q${q.number}${q.subPart || ""}${

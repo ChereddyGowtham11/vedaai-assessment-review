@@ -1,0 +1,416 @@
+{
+  "subject": "Biology",
+  "pageCount": 8,
+  "questions": [
+    {
+      "id": "q1",
+      "number": "1",
+      "subPart": null,
+      "marks": 2,
+      "awarded": 0,
+      "text": "Which blood vessel carries blood away from the heart?",
+      "feedback": "No response matching this question was found. Note: the sheet region labelled 'Q1' contains photosynthesis content and was semantically mapped to Q3 â€” the handwritten number was not trusted over the content.",
+      "answer": null
+    },
+    {
+      "id": "q2",
+      "number": "2",
+      "subPart": null,
+      "marks": 2,
+      "awarded": 2,
+      "text": "Which of the following organelles is primarily involved in photosynthesis?",
+      "feedback": "Excellent work! You correctly identified the chloroplast as the organelle responsible for photosynthesis. Keep it up!",
+      "answer": {
+        "detectedNumber": "Q2",
+        "confidence": 0.95,
+        "mappingReason": "Semantic match on 'chloroplast' â€” exactly the organelle asked for; the handwritten label 'Q2' independently agrees with the content evidence.",
+        "transcription": "The process mainly occurs in the chloroplast of the plant cell. It has two main stages: 1. Light reaction â€” captures light energy. 2. Dark reaction â€” uses energy to make glucose.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r1",
+            "page": 1,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "Q2",
+            "extractedText": "The process mainly occurs in the chloroplast of the plant cell. It has two main stages: light reaction, dark reaction.",
+            "semanticQuestionId": "q2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "number": "3",
+      "subPart": null,
+      "marks": 2,
+      "awarded": 2,
+      "text": "Explain the role of chloroplasts in photosynthesis, naming the main pigments involved and briefly outlining the two major stages of the process.",
+      "feedback": "The explanation, balanced equation and labelled diagram together cover the process well; chlorophyll is named in the equation conditions.",
+      "answer": {
+        "detectedNumber": "Q1 (label mismatch)",
+        "confidence": 0.86,
+        "mappingReason": "Handwritten label reads 'Q1', but the content â€” photosynthesis explanation, the 6COâ‚‚ + 6Hâ‚‚O equation with chlorophyll, and the labelled plant diagram â€” semantically matches Q3. Content evidence overrides the handwritten number. Two regions: written explanation and equation/diagram.",
+        "transcription": "Photosynthesis is the process used by green plants and some other organisms to convert light energy into chemical energy. 6COâ‚‚ + 6Hâ‚‚O â†’ (light, chlorophyll) Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚, with a labelled diagram (sunlight, COâ‚‚ in, Oâ‚‚ out, water).",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r2",
+            "page": 1,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.185,
+            "questionLabelDetected": "Q1",
+            "extractedText": "Photosynthesis is the process used by green plants and some other organisms to convert light energy into chemical energy.",
+            "semanticQuestionId": "q3"
+          },
+          {
+            "regionId": "r3",
+            "page": 1,
+            "x": 0.17,
+            "y": 0.235,
+            "w": 0.75,
+            "h": 0.385,
+            "questionLabelDetected": null,
+            "extractedText": "6COâ‚‚ + 6Hâ‚‚O â†’ (Light, Chlorophyll) Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚; plant diagram labelled sunlight, carbon dioxide, oxygen, water.",
+            "semanticQuestionId": "q3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "number": "4",
+      "subPart": null,
+      "marks": 2,
+      "awarded": 0,
+      "text": "Describe the flow of blood through the human heart starting from the right atrium and ending at the aorta; include the names of valves crossed.",
+      "feedback": "No matching response was found on the answer sheet â€” this question appears unanswered.",
+      "answer": null
+    },
+    {
+      "id": "q5",
+      "number": "5",
+      "subPart": null,
+      "marks": 2,
+      "awarded": 2,
+      "text": "Draw a labelled diagram of an alveolus showing capillaries and air space (label alveolar sac, capillary, and direction of gas exchange).",
+      "feedback": "Neat, well-labelled diagram with the direction of gas exchange marked correctly.",
+      "answer": {
+        "detectedNumber": "5",
+        "confidence": 0.93,
+        "mappingReason": "Diagram content recognized as an alveolus with capillary and gas-exchange arrows; the handwritten label '5' agrees with the content evidence.",
+        "transcription": "Labelled diagram of an alveolus: alveolar sac, capillary, Oâ‚‚ in / COâ‚‚ out arrows.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r4",
+            "page": 2,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.585,
+            "questionLabelDetected": "5",
+            "extractedText": "Alveolus diagram: alveolar sac, capillary, Oâ‚‚/COâ‚‚ exchange arrows.",
+            "semanticQuestionId": "q5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "number": "6",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 4,
+      "text": "Draw a neat labelled diagram of the human digestive system (stomach, small intestine, large intestine, liver, pancreas) and label the site where most absorption occurs.",
+      "feedback": "Good diagram and the absorption site is labelled; the pancreas label is unclear â€” one mark deducted.",
+      "answer": {
+        "detectedNumber": "6",
+        "confidence": 0.88,
+        "mappingReason": "Diagram content recognized as the digestive system (stomach, intestine and liver labels detected); mapped on content, with the handwritten label '6' as secondary confirmation.",
+        "transcription": "Diagram of digestive system with stomach, intestines, liver labelled. Absorption site: small intestine.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r5",
+            "page": 2,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "6",
+            "extractedText": "Digestive system diagram: stomach, small/large intestine, liver; absorption site labelled small intestine.",
+            "semanticQuestionId": "q6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7",
+      "number": "7",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 5,
+      "text": "Draw and label a nephron (Bowman's capsule, glomerulus, proximal tubule, loop of Henle, distal tubule, collecting duct).",
+      "feedback": "All six structures are labelled correctly â€” excellent work.",
+      "answer": {
+        "detectedNumber": "7",
+        "confidence": 0.96,
+        "mappingReason": "Diagram content recognized as a nephron â€” all six requested structure labels detected in the drawing; the handwritten label '7' agrees.",
+        "transcription": "Nephron diagram: Bowman's capsule, glomerulus, proximal tubule, loop of Henle, distal tubule, collecting duct.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r6",
+            "page": 3,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.585,
+            "questionLabelDetected": "7",
+            "extractedText": "Nephron diagram with six labelled structures.",
+            "semanticQuestionId": "q7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "number": "8",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 3,
+      "text": "Explain the structural differences between palisade mesophyll and spongy mesophyll and state how each structure aids its function in the leaf.",
+      "feedback": "The structural difference is explained well, but how the spongy mesophyll's air spaces aid gas exchange needs more detail.",
+      "answer": {
+        "detectedNumber": "8",
+        "confidence": 0.84,
+        "mappingReason": "Semantic match on 'palisade' and 'spongy mesophyll' in the written answer; handwritten label '8' agrees.",
+        "transcription": "Palisade cells are tightly packed for light absorption; spongy cells are loose with air spaces.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r7",
+            "page": 3,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "8",
+            "extractedText": "Palisade cells tightly packed for light absorption; spongy cells loose with air spaces.",
+            "semanticQuestionId": "q8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "number": "9",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 5,
+      "text": "Describe the process of transpiration in plants in two to three sentences and name two environmental factors that increase its rate.",
+      "feedback": "Concise description with two valid factors (temperature and wind speed) named.",
+      "answer": {
+        "detectedNumber": "9",
+        "confidence": 0.94,
+        "mappingReason": "Semantic match on 'transpiration' and 'stomata' in the written answer; handwritten label '9' agrees.",
+        "transcription": "Transpiration is loss of water vapour through stomata. Higher temperature and wind increase its rate.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r8",
+            "page": 4,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.585,
+            "questionLabelDetected": "9",
+            "extractedText": "Transpiration: loss of water vapour through stomata; increased by temperature and wind.",
+            "semanticQuestionId": "q9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "number": "10",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 4,
+      "text": "Explain how the structure of xylem vessels facilitates water transport in plants (mention one structural feature and its role).",
+      "feedback": "Lignified walls are mentioned with their role; adding the continuous-column point would earn full marks.",
+      "answer": {
+        "detectedNumber": "10?",
+        "confidence": 0.55,
+        "mappingReason": "Content mentions 'xylem' and 'lignified walls' (semantic match), but the handwritten label is ambiguous (could read '10' or '16') and the region sits between differently-numbered answers â€” flagged for review rather than confidently mapped.",
+        "transcription": "Xylem vessels have lignified walls which keep them rigid so water moves up in a column.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r9",
+            "page": 4,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "10?",
+            "extractedText": "Xylem vessels have lignified walls which keep them rigid so water moves up in a column.",
+            "semanticQuestionId": "q10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q11a",
+      "number": "11",
+      "subPart": "a",
+      "marks": 2,
+      "awarded": 2,
+      "text": "A diagram shows two potted plants â€” Plant A in bright light with broad green leaves, Plant B kept in dim light with pale, elongated leaves. Identify the condition shown by Plant B.",
+      "feedback": "Correctly identified etiolation in Plant B caused by insufficient light.",
+      "answer": {
+        "detectedNumber": "11(a)",
+        "confidence": 0.81,
+        "mappingReason": "Semantic match on 'etiolation' and the pale/elongated description; written out-of-order (below 11(b)) on the page â€” the explicit subpart label '11(a)' and content agree.",
+        "transcription": "Plant B shows etiolation â€” pale, elongated growth caused by lack of light.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r10",
+            "page": 5,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "11(a)",
+            "extractedText": "Plant B shows etiolation â€” pale elongated growth from lack of light.",
+            "semanticQuestionId": "q11a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q11b",
+      "number": "11",
+      "subPart": "b",
+      "marks": 3,
+      "awarded": 1,
+      "text": "Suggest one practical measure to help Plant B recover.",
+      "feedback": "Moving the plant to light is valid, but the explanation of how recovery happens is incomplete.",
+      "answer": {
+        "detectedNumber": "11(b)",
+        "confidence": 0.86,
+        "mappingReason": "Semantic match on the suggested recovery measure; written out-of-order (above 11(a)) on the page â€” the explicit subpart label '11(b)' and content agree.",
+        "transcription": "Move Plant B to bright sunlight and water it regularly.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r11",
+            "page": 5,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.585,
+            "questionLabelDetected": "11(b)",
+            "extractedText": "Move Plant B to bright sunlight and water it regularly.",
+            "semanticQuestionId": "q11b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "number": "12",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 4,
+      "text": "A resting person has tidal volume (air per breath) of 0.5 L and breathes 12 times per minute. Calculate the minute ventilation.",
+      "feedback": "Minute ventilation computed correctly (0.5 Ã— 12 = 6 L/min); include units at every step.",
+      "answer": {
+        "detectedNumber": "12",
+        "confidence": 0.78,
+        "mappingReason": "Numeric working (0.5 Ã— 12 = 6 L/min) matches this question's given values â€” mapped on content; the working continues onto the next page (multi-page answer).",
+        "transcription": "Minute ventilation = tidal volume Ã— breaths per minute = 0.5 Ã— 12 = 6 L/min. (working continues on next page)",
+        "isMultiPage": true,
+        "regions": [
+          {
+            "regionId": "r12",
+            "page": 6,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "12",
+            "extractedText": "Minute ventilation = 0.5 Ã— 12 = 6 L/min.",
+            "semanticQuestionId": "q12"
+          },
+          {
+            "regionId": "r13",
+            "page": 7,
+            "x": 0.155,
+            "y": 0.04,
+            "w": 0.805,
+            "h": 0.585,
+            "questionLabelDetected": null,
+            "extractedText": "Continued working with units: 6 L/min.",
+            "semanticQuestionId": "q12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "number": "13",
+      "subPart": null,
+      "marks": 5,
+      "awarded": 4,
+      "text": "If dead space is 0.15 L per breath, calculate the alveolar ventilation per minute. Show working.",
+      "feedback": "Correct method â€” (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min; a small rounding slip in the final value.",
+      "answer": {
+        "detectedNumber": "13",
+        "confidence": 0.92,
+        "mappingReason": "Numeric working ((0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min) matches this question's given values; handwritten label '13' agrees.",
+        "transcription": "Alveolar ventilation = (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min.",
+        "isMultiPage": false,
+        "regions": [
+          {
+            "regionId": "r14",
+            "page": 7,
+            "x": 0.155,
+            "y": 0.65,
+            "w": 0.81,
+            "h": 0.275,
+            "questionLabelDetected": "13",
+            "extractedText": "Alveolar ventilation = (0.5 âˆ’ 0.15) Ã— 12 = 4.2 L/min.",
+            "semanticQuestionId": "q13"
+          }
+        ]
+      }
+    }
+  ],
+  "unmatched": [
+    {
+      "answerId": "u1",
+      "confidence": 0.42,
+      "detectedNumber": "1",
+      "conflictWith": "q3",
+      "reason": "Region labelled 'Q1' with photosynthesis content â€” semantically identical to the answer already mapped to Q3 (page 1). Possible duplicate or re-attempt rather than a new answer.",
+      "transcription": "Photosynthesis is the process used by green plants â€¦ (repeated attempt of the answer mapped to Q3)",
+      "region": {
+        "regionId": "r15",
+        "page": 8,
+        "x": 0.155,
+        "y": 0.04,
+        "w": 0.805,
+        "h": 0.585,
+        "questionLabelDetected": "1",
+        "extractedText": "Photosynthesis is the process used by green plants â€¦ (repeat)"
+      }
+    }
+  ]
+}

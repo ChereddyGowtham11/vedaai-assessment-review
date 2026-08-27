@@ -1,12 +1,14 @@
-// Serverless AI extraction for the deployed site. Receives the two documents
-// as base64, sends them to Gemini, returns the extraction contract. Returns
-// 503 when GEMINI_API_KEY is not configured — the frontend then falls back to
-// the bundled simulated extraction, so the product always works.
+// Background AI extraction worker. Triggered by extract-submit with just a
+// jobId; loads the parked payload from Netlify Blobs, runs Gemini, writes the
+// result blob picked up by /api/extract-status. Background execution has no
+// 10-second limit, so large multi-page documents extract reliably.
+import { getStore } from "@netlify/blobs";
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 
-const PROMPT = `You are an assessment-extraction engine. You receive two documents:
-(1) a printed question paper, (2) a student's handwritten answer sheet.
+const PROMPT = `You are an assessment-extraction engine. You receive a printed
+question paper document followed by the student's handwritten answer-sheet
+pages as images, in page order (page 1 first).
 
 Return ONLY a JSON object with this exact shape (no markdown, no commentary):
 
@@ -50,8 +52,8 @@ Rules — follow all of them:
 - MAPPING IS SEMANTIC-FIRST: content similarity > OCR text > diagram
   understanding > handwritten label > page position. If a label contradicts
   its content, trust the content and say so in mappingReason.
-- Bounding boxes normalized 0-1 per page, TIGHT around actual answer content;
-  multiple regions for separated parts or multi-page answers.
+- Bounding boxes normalized 0-1 per page image, TIGHT around actual answer
+  content; multiple regions for separated parts or multi-page answers.
 - Unanswered questions: "answer": null and 0 awarded.
 - Answers matching no question go to "unmatched"; duplicates of mapped answers
   get "conflictWith" set to the mapped question id.
@@ -102,57 +104,56 @@ function normalize(data) {
 }
 
 export default async (req) => {
-  if (req.method !== "POST") {
-    return new Response("Method not allowed", { status: 405 });
-  }
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    return Response.json({ error: "GEMINI_API_KEY not configured" }, { status: 503 });
-  }
-
-  let payload;
+  const store = getStore("extractions");
+  const jobs = getStore("extraction-jobs");
+  let jobId = null;
   try {
-    payload = await req.json();
-  } catch {
-    return Response.json({ error: "Invalid request body" }, { status: 400 });
-  }
-  const { questionPaper, answerSheet } = payload ?? {};
-  if (!questionPaper?.data || !answerSheet?.data) {
-    return Response.json({ error: "Both documents are required" }, { status: 400 });
-  }
+    ({ jobId } = await req.json());
+    if (!jobId) throw new Error("jobId required");
+    const payload = await jobs.get(jobId, { type: "json" });
+    if (!payload) throw new Error("job payload not found");
+    const { questionPaper, answerSheetPages } = payload;
+    if (!questionPaper?.data || !answerSheetPages?.length) {
+      throw new Error("invalid payload");
+    }
+    const key = process.env.GEMINI_API_KEY;
+    if (!key) {
+      await store.setJSON(jobId, { status: "error", error: "GEMINI_API_KEY not configured" });
+      return;
+    }
 
-  const body = {
-    contents: [{
-      parts: [
-        { text: PROMPT },
-        { inline_data: { mime_type: questionPaper.mime || "application/pdf", data: questionPaper.data } },
-        { inline_data: { mime_type: answerSheet.mime || "application/pdf", data: answerSheet.data } },
-      ],
-    }],
-    generationConfig: {
-      temperature: 0,
-      response_mime_type: "application/json",
-      thinking_config: { thinking_level: "low" },
-    },
-  };
+    const parts = [
+      { text: PROMPT },
+      { inline_data: { mime_type: questionPaper.mime || "application/pdf", data: questionPaper.data } },
+      ...answerSheetPages.map((p) => ({
+        inline_data: { mime_type: p.mime || "image/jpeg", data: p.data },
+      })),
+    ];
+    const body = {
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0,
+        response_mime_type: "application/json",
+        thinking_config: { thinking_level: "low" },
+      },
+    };
 
-  try {
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
       { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
     );
-    if (!r.ok) {
-      return Response.json({ error: `Gemini returned ${r.status}` }, { status: 502 });
-    }
+    if (!r.ok) throw new Error(`Gemini returned ${r.status}`);
     const j = await r.json();
     const text = j.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return Response.json({ error: "Empty model response" }, { status: 502 });
+    if (!text) throw new Error("Empty model response");
     const extraction = normalize(JSON.parse(text));
     extraction.engine = MODEL;
-    return Response.json({ extraction });
+    await store.setJSON(jobId, { status: "done", extraction });
+    await jobs.delete(jobId);
   } catch (err) {
-    return Response.json({ error: "Extraction failed" }, { status: 502 });
+    if (jobId) {
+      await store.setJSON(jobId, { status: "error", error: String(err?.message || err) });
+      try { await jobs.delete(jobId); } catch {}
+    }
   }
 };
-
-export const config = { path: "/api/extract" };

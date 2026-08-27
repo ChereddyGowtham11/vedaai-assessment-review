@@ -18,6 +18,8 @@ import ai
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+# Local secrets (GEMINI_API_KEY etc.) live in .env.local, which is gitignored.
+load_dotenv(ROOT_DIR / '.env.local')
 
 UPLOAD_DIR = ROOT_DIR / 'uploads'
 UPLOAD_DIR.mkdir(exist_ok=True)

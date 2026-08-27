@@ -13,7 +13,7 @@ import base64
 
 import requests
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 PROMPT = """You are an assessment-extraction engine. You receive two documents:
@@ -147,6 +147,8 @@ def run_real_extraction(qp_bytes: bytes, qp_mime: str, as_bytes: bytes, as_mime:
         "generationConfig": {
             "temperature": 0,
             "response_mime_type": "application/json",
+            # Minimal thinking: faster responses, same structured output.
+            "thinking_config": {"thinking_level": "low"},
         },
     }
     resp = requests.post(

@@ -15,6 +15,7 @@ import {
 import { toast } from "sonner";
 import AppShell from "@/components/Shell";
 import { useAssessment } from "@/lib/store";
+import { useUploadedSheetPages } from "@/lib/sheetPages";
 import { scoreTone, questionStatus, confidenceLabel, computeSummary } from "@/data/assessment";
 
 const SHEET_IMAGE = "/assets/answer-sheet.png";
@@ -275,6 +276,7 @@ export default function Workspace() {
   const nav = useNavigate();
   const {
     assessment,
+    files,
     selectedQuestionId,
     setSelectedQuestionId,
     approveMapping,
@@ -296,7 +298,13 @@ export default function Workspace() {
   const extraction = assessment?.extraction;
   const questions = useMemo(() => extraction?.questions ?? [], [extraction]);
   const unmatched = useMemo(() => extraction?.unmatched ?? [], [extraction]);
-  const pageCount = extraction?.pageCount ?? 0;
+
+  // With a real AI extraction, render the teacher's actual uploaded answer
+  // sheet; the bundled scan is only for the simulated demo (whose coordinates
+  // reference that scan).
+  const realEngine = !!extraction?.engine && extraction.engine !== "simulated";
+  const uploadedPages = useUploadedSheetPages(files.answer?.file, realEngine);
+  const pageCount = uploadedPages?.length ?? extraction?.pageCount ?? 0;
   const pages = useMemo(() => Array.from({ length: pageCount }, (_, i) => i + 1), [pageCount]);
   const summary = useMemo(() => computeSummary(extraction), [extraction]);
 
@@ -625,10 +633,13 @@ export default function Workspace() {
                   key={n}
                   ref={(el) => (pageRefs.current[n] = el)}
                   className="relative flex-none bg-white shadow-xl"
-                  style={{ width: pageWidth, height: Math.round(pageWidth * SHEET_RATIO) }}
+                  style={{
+                    width: pageWidth,
+                    height: Math.round(pageWidth * (uploadedPages?.[n - 1]?.ratio ?? SHEET_RATIO)),
+                  }}
                 >
                   <img
-                    src={SHEET_IMAGE}
+                    src={uploadedPages?.[n - 1]?.url ?? SHEET_IMAGE}
                     alt={`Answer sheet page ${n}`}
                     className="absolute inset-0 w-full h-full object-cover select-none"
                     draggable={false}

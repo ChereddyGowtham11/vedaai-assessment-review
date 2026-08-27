@@ -3,7 +3,7 @@
 // 503 when GEMINI_API_KEY is not configured — the frontend then falls back to
 // the bundled simulated extraction, so the product always works.
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 
 const PROMPT = `You are an assessment-extraction engine. You receive two documents:
 (1) a printed question paper, (2) a student's handwritten answer sheet.
@@ -129,7 +129,11 @@ export default async (req) => {
         { inline_data: { mime_type: answerSheet.mime || "application/pdf", data: answerSheet.data } },
       ],
     }],
-    generationConfig: { temperature: 0, response_mime_type: "application/json" },
+    generationConfig: {
+      temperature: 0,
+      response_mime_type: "application/json",
+      thinking_config: { thinking_level: "low" },
+    },
   };
 
   try {
